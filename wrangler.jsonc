@@ -1,0 +1,7 @@
+{
+  // A static-files-only Worker: Cloudflare just serves ./public. No build step, nothing to install.
+  "name": "vpd-chart",
+  "compatibility_date": "2026-09-19",
+  "assets": { "directory": "./public" },
+  "workers_dev": true
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b464e">
+<meta name="apple-mobile-web-app-title" content="Leaf VPD">
+<title>Leaf VPD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Leaf VPD</h1>
+
+  <div id="stage" class="choice" role="group" aria-label="Growth stage"></div>
+  <div id="lights" class="choice" role="group" aria-label="Lights">
+    <button type="button" data-v="on">Lights on</button>
+    <button type="button" data-v="off">Lights off</button>
+  </div>
+
+  <section id="reading" aria-live="polite">
+    <div class="big"><span id="vpd"></span> <small>kPa</small></div>
+    <div id="verdict"></div>
+    <div id="danger">Danger zone: under 0.4 or over 1.6</div>
+  </section>
+
+  <p id="target" class="panel"></p>
+
+  <div class="slider" data-k="temp" data-label="Room temperature" data-min="10" data-max="40" data-step="0.5"></div>
+  <div class="slider" data-k="rh" data-label="Relative humidity" data-min="0" data-max="100" data-step="1"></div>
+  <div class="slider" data-k="offset" data-label="Leaf temperature" data-min="-3" data-max="6" data-step="0.1"></div>
+
+  <section class="panel">
+    <p id="dew"></p>
+    <p id="damp" class="warn">Damp risk: a small drop in temperature will make water condense.</p>
+    <p id="night" class="warn"></p>
+  </section>
+
+  <h2>Chart</h2>
+  <p id="chartnote" class="muted"></p>
+  <div id="chart"><table></table></div>
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
