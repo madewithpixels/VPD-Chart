@@ -41,7 +41,6 @@ const nearest = (list, v) => list.reduce((a, b) => (Math.abs(b - v) < Math.abs(a
 const gap = () => round1(room().temp - room().leaf);
 const gapText = (g) => (g === 0 ? "at room temperature" : `${Math.abs(g).toFixed(1)} °C ${g > 0 ? "cooler" : "warmer"} than the room`);
 
-const isTemp = (k) => k === "temp" || k === "leaf";
 
 // Growth stage buttons
 for (const [key, { label }] of Object.entries(STAGES)) {
@@ -61,9 +60,8 @@ for (const group of ["stage", "lights"]) {
 // Sliders with −/+ buttons
 const sliders = [...document.querySelectorAll(".slider")].map((el) => {
   const { k, label, min, max, step } = el.dataset;
-  const value = isTemp(k)
-    ? `<span class="value"><input class="num" type="text" inputmode="decimal" autocomplete="off" aria-label="${label} in °C"> °C · <output></output> °F</span>`
-    : `<span class="value"><output></output></span>`;
+  const [unit, after] = k === "rh" ? ["%", "%"] : ["°C", " °C · <output></output> °F"];
+  const value = `<span class="value"><input class="num" type="text" inputmode="decimal" autocomplete="off" aria-label="${label} in ${unit}">${after}</span>`;
   el.innerHTML = `<div class="top"><span>${label}</span>${value}</div>
     <div class="row"><button type="button" aria-label="${label} down">−</button>
     <input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}">
@@ -78,9 +76,9 @@ const sliders = [...document.querySelectorAll(".slider")].map((el) => {
   const [down, up] = el.querySelectorAll("button");
   down.addEventListener("click", () => set(room()[k] - Number(step)));
   up.addEventListener("click", () => set(room()[k] + Number(step)));
-  num?.addEventListener("focus", () => num.select());
-  num?.addEventListener("keydown", (e) => e.key === "Enter" && num.blur());
-  num?.addEventListener("change", () => {
+  num.addEventListener("focus", () => num.select());
+  num.addEventListener("keydown", (e) => e.key === "Enter" && num.blur());
+  num.addEventListener("change", () => {
     const v = Number(num.value.trim().replace(",", "."));
     if (num.value.trim() && Number.isFinite(v)) set(v);
     else render(); // not a number: put the old one back
@@ -127,8 +125,8 @@ function render() {
 
   for (const s of sliders) {
     s.input.value = room()[s.k];
-    if (s.num) s.num.value = room()[s.k].toFixed(1);
-    s.output.textContent = s.num ? toF(room()[s.k]) : `${room()[s.k]}%`;
+    s.num.value = room()[s.k].toFixed(1);
+    if (s.output) s.output.textContent = toF(room()[s.k]);
     s.hint.textContent = s.k === "leaf" ? `Leaf is ${gapText(offset)}. Check with an infrared thermometer.` : "";
   }
 

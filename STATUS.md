@@ -1,5 +1,10 @@
 # Status
 
+## 12 December 2026 — Claude (chat session): humidity to one decimal place; pushed
+- **Changed (R-001, Michael in chat):** humidity steps in 0.1% and can be typed, like the temperatures. Michael asked for this to be committed and pushed, so the temperature changes below are pushed too.
+- **Checked how:** `node --test` 5 pass; phone-width headless browser (verified local).
+- **Needs Michael:** try it on your phone.
+
 ## 12 December 2026 — Claude (chat session): temperatures to one decimal place
 - **Changed (R-001, Michael in chat):** room and leaf temperature step in 0.1 °C and can be typed. Leaf temperature is now a reading in °C, not a difference from the room. The chart keeps the current gap. Old saved settings are converted.
 - **Checked how:** `node --test` 5 pass; phone-width headless browser: typing, + button, tapping a square, reload, old settings, no errors (verified local). Not live until pushed.
