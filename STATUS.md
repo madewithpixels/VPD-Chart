@@ -1,5 +1,10 @@
 # Status
 
+## 12 December 2026 — Claude (chat session): temperatures to one decimal place
+- **Changed (R-001, Michael in chat):** room and leaf temperature step in 0.1 °C and can be typed. Leaf temperature is now a reading in °C, not a difference from the room. The chart keeps the current gap. Old saved settings are converted.
+- **Checked how:** `node --test` 5 pass; phone-width headless browser: typing, + button, tapping a square, reload, old settings, no errors (verified local). Not live until pushed.
+- **Needs Michael:** push, then try it on your phone.
+
 ## 12 December 2026 — Claude (chat session): live
 - **Changed (R-001):** created the Cloudflare Worker `vpd-chart`, connected to this repo. A push to `main` now publishes the site.
 - **Outputs:** https://vpd-chart.madewithpixels.workers.dev

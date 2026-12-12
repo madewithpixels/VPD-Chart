@@ -21,7 +21,9 @@ button { font: inherit; border: 0; cursor: pointer; touch-action: manipulation; 
 #danger { font-size: 12px; }
 .early { background: var(--early); } .mid { background: var(--mid); } .late { background: var(--late); } .danger { background: var(--danger); }
 .slider { margin-top: 12px; }
-.slider .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.slider .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.slider .value { color: #fff; font-weight: 600; }
+.slider .num { flex: none; width: 4.6em; height: 36px; padding: 0 4px; border: 1px solid #ffffff33; border-radius: 8px; background: var(--panel); color: #fff; font: inherit; font-size: 16px; text-align: right; }
 .slider output { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
 .slider .row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .slider button { flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--panel); color: var(--text); font-size: 20px; }
