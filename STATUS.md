@@ -2,8 +2,8 @@
 
 ## 25 December 2026 — Claude (project thread): stage guide
 - **Changed (R-003, Michael in chat):** a table below the chart gives temperature (lights on and off), humidity and the reason for six stages, germination to drying and curing. Reference only; the calculator and its three stage buttons are unchanged.
-- **Checked how:** `node --test` 5 pass; phone-width headless browser (verified local). Not live until merged to `main`.
-- **Needs Michael:** say yes to publishing, then try it on your phone.
+- **Checked how:** `node --test` 5 pass; phone-width headless browser (verified local). Pushed to `main` with Michael's yes, which publishes it.
+- **Needs Michael:** try it on your phone.
 
 ## 12 December 2026 — Claude (chat session): humidity to one decimal place; pushed
 - **Changed (R-001, Michael in chat):** humidity steps in 0.1% and can be typed, like the temperatures. Michael asked for this to be committed and pushed, so the temperature changes below are pushed too.
