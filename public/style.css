@@ -39,3 +39,11 @@ tbody th { position: sticky; left: 0; z-index: 2; background: var(--deep); color
 tbody th small { margin-left: 6px; font-weight: 400; color: var(--muted); }
 td { color: var(--deep); border-right: 1px solid #0000001a; border-bottom: 1px solid #0000001a; cursor: pointer; }
 td.here { font-weight: 700; outline: 3px solid var(--deep); outline-offset: -3px; }
+#guide { margin-top: 8px; padding: 4px 0; border-radius: 12px; background: var(--panel); }
+#guide table { width: 100%; }
+#guide th, #guide td { position: static; min-width: 0; padding: 10px 4px 0; border: 0; background: none; color: #fff; cursor: auto; }
+#guide th:first-child { padding-left: 12px; text-align: left; white-space: normal; }
+#guide td:last-child, #guide th:last-child { padding-right: 12px; }
+#guide thead th { color: var(--muted); font-size: 12px; }
+#guide .why td { padding: 2px 12px 10px; border-bottom: 1px solid #ffffff1a; color: var(--muted); font-size: 12px; text-align: left; white-space: normal; }
+#guide tbody:last-child .why td { border-bottom: 0; }
